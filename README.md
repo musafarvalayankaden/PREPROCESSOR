@@ -1,35 +1,33 @@
 # Custom Modular C Preprocessor
 
-A lightweight, modular custom C preprocessor built in C that parses source files, handles header file inclusions, strips comments, and processes macros, generating an intermediate preprocessed file (`.i`).
+A modular C-based preprocessor that takes `.c` source files and outputs processed `.i` files. It sequentially handles file inclusions (`#include`), comment removal (`//` and `/* */`), and macro expansions (`#define`).
 
 ---
 
-##  Features
+## Key Features
 
-* **File Inclusion Handler**: Automatically detects `#include` directives (both system `<...>` and local `"..."` headers) and expands them into the target file.
-* **Comment Removal**: Scans the intermediate file and safely strips out both single-line (`//`) and multi-line (`/* ... */`) comments in-place using file streams.
-* **Macro Handler**: Implements a linked-list-based symbol table structure for parsing and managing `#define` directives *(Note: Currently under active development / incomplete)*.
-* **Automated Pipeline**: Orchestrates the entire preprocessing sequence from a single command-line execution and outputs a clean `.i` preprocessed file.
-
----
-
-## 📁 Project Structure
-
-* `preprocessor_main.c`: Main driver program that handles arguments, reads source lines dynamically, and orchestrates the inclusion, comment removal, and macro handling pipeline.
-* `file_inclusion.c`: Scans source code for include directives, opens respective header files (from `/usr/include/` or local paths), and writes them to the intermediate `.i` file.
-* `comment_removal_file.c`: Handles in-place file stream modification using `fseek` and `fputc` to clear comments without breaking line alignments.
-* `macro_handler.c`: Linked-list framework designed to parse `#define` directives and substitute macro expansions *(Work in Progress)*.
-* `makefile_2`: Build configuration script for compiling individual object modules and generating the final `mypreprocessor` executable[cite: 14, 15, 16, 17, 18].
+- **Header Inclusion (`#include`)**: Ingests contents of system headers (`<header.h>`) from `/usr/include/` and user headers (`"header.h"`).
+- **Comment Stripping**: Removes single-line (`//`) and multi-line (`/* ... */`) comments while preserving lines and alignment.
+- **Macro Handler (`#define`)**: Builds a dynamic linked list of defined macros and substitutes occurrences within program logic.
 
 ---
 
-## 🛠️ Building & Running
+## Project Structure
 
-### Prerequisites
-Make sure you have a standard C compiler (`cc`/`gcc`) and `make` utility installed on your Unix/Linux environment.
+| File | Description |
+| :--- | :--- |
+| `preprocessor_main.c` | Entry point; handles file reading and coordinates preprocessing stages. |
+| `file_inclusion.c` | Expands `#include` statements by inlining header file contents. |
+| `comment_removal_file.c` | Overwrites single-line and multi-line comments with whitespace. |
+| `macro_handler.c` | Implements linked-list macro storage and string body expansion. |
+| `header.h` | Header declarations and shared function prototypes. |
+| `makefile` | Build automation script. |
 
-### Compilation
-Build the project executable using the provided Makefile:
+---
 
+##  Build & Usage
+
+### 1. Build the Project
+Compile all modules using `make`:
 ```bash
-make filename.c
+make
